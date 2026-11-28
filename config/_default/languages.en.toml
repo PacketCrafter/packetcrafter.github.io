@@ -17,7 +17,7 @@ title = "Professional Portfolio"
  [params.author]
    name = "Isaias Luna Villatoro"
    email = "isaiasluna15949@gmail.com"
-   image = "animated_ai_headshot.png"
+   image = "cartoon_avatar.png" # placeholder avatar; swap back to animated_ai_headshot.png (or a new photo) when a current headshot is ready
    imageQuality = 96
    headline = "Network Automation Engineer & AI Enthusiast"
    bio = "I build automated network infrastructures"
