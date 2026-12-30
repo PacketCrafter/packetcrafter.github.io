@@ -6,4 +6,6 @@ Welcome — this is where I write up what I'm building, breaking, and automating
 
 Every industry runs on a network. And somebody had to build it.
 
+{{< lab-topology >}}
+
 Want a break from reading? [**Play Network Engineer's Journey →**](/play/) — a quick arcade game where you pick your class, dodge CVEs and latency spikes, and keep the packets flowing.
