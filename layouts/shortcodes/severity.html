@@ -1,3 +1,7 @@
-{{- $level := .Get 0 | default "Medium" -}}
+{{- /* Prefer an explicit shortcode argument for backward compatibility, but
+     fall back to the post's own `severity:` front matter so new posts only
+     need to set it once — it then drives both this badge and the CVE
+     severity dashboard (layouts/partials/cve-dashboard.html). */ -}}
+{{- $level := .Get 0 | default (.Page.Params.severity) | default "Medium" -}}
 {{- $class := $level | lower -}}
 <span class="severity-badge {{ $class }}">{{ $level }} Severity</span>
