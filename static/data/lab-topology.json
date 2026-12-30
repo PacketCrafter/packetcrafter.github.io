@@ -1,0 +1,90 @@
+{
+  "lab": {
+    "name": "evpn-fabric",
+    "generated": "2026-12-30T03:49:21+00:00"
+  },
+  "nodes": [
+    {
+      "id": "spine1",
+      "label": "spine1",
+      "group": "spine",
+      "kind": "nokia_srlinux",
+      "role": "Spine \u2014 Nokia SR Linux",
+      "meta": "Nokia SR Linux",
+      "status": "up",
+      "color": "#22d3ee",
+      "pos": [
+        -1.1,
+        2.3,
+        0.5
+      ]
+    },
+    {
+      "id": "spine2",
+      "label": "spine2",
+      "group": "spine",
+      "kind": "nokia_srlinux",
+      "role": "Spine \u2014 Nokia SR Linux",
+      "meta": "Nokia SR Linux",
+      "status": "up",
+      "color": "#22d3ee",
+      "pos": [
+        1.1,
+        2.3,
+        -0.5
+      ]
+    },
+    {
+      "id": "leaf1",
+      "label": "leaf1",
+      "group": "leaf",
+      "kind": "nokia_srlinux",
+      "role": "Leaf \u2014 Nokia SR Linux",
+      "meta": "Nokia SR Linux",
+      "status": "up",
+      "color": "#2dd4bf",
+      "pos": [
+        -1.1,
+        0.0,
+        0.5
+      ]
+    },
+    {
+      "id": "leaf2",
+      "label": "leaf2",
+      "group": "leaf",
+      "kind": "nokia_srlinux",
+      "role": "Leaf \u2014 Nokia SR Linux",
+      "meta": "Nokia SR Linux",
+      "status": "up",
+      "color": "#2dd4bf",
+      "pos": [
+        1.1,
+        0.0,
+        -0.5
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "spine1",
+      "to": "leaf1",
+      "status": "active"
+    },
+    {
+      "from": "spine1",
+      "to": "leaf2",
+      "status": "active"
+    },
+    {
+      "from": "spine2",
+      "to": "leaf1",
+      "status": "active"
+    },
+    {
+      "from": "spine2",
+      "to": "leaf2",
+      "status": "active"
+    }
+  ]
+}
