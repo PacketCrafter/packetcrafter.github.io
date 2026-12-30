@@ -1,0 +1,126 @@
+{{ define "main" }}
+<div class="max-w-4xl mx-auto px-2 py-8">
+  <h1 class="text-3xl font-extrabold text-neutral-800 dark:text-neutral-200 mb-2">{{ .Title }}</h1>
+  <p class="text-neutral-600 dark:text-neutral-400 mb-6">{{ .Description }}</p>
+
+  <div class="labtopo-card">
+    <div class="labtopo-titlebar">
+      <div class="labtopo-tb-left">
+        <div class="labtopo-dots"><span></span><span></span><span></span></div>
+        <div class="labtopo-tb-title">evpn&#8209;vxlan&#8209;fabric&nbsp;&middot;&nbsp;<b>containerlab</b>&nbsp;&middot;&nbsp;nokia&#8209;srlinux</div>
+      </div>
+      <div style="display:flex; align-items:center; gap:18px;">
+        <div class="labtopo-tb-status">
+          <span id="labtopo-status-pip" class="labtopo-pip"></span>
+          <span id="labtopo-status-text">checking&hellip;</span>
+        </div>
+        <div class="labtopo-tb-right"><b id="labtopo-node-count">&ndash;</b> nodes</div>
+      </div>
+    </div>
+
+    <div id="labtopo-scene" class="labtopo-scene">
+      <div id="labtopo-tooltip" class="labtopo-tooltip">
+        <div class="labtopo-t-name"><span class="labtopo-dot"></span><span data-name>&mdash;</span></div>
+        <div class="labtopo-t-role" data-role>&mdash;</div>
+        <div class="labtopo-t-meta" data-meta>&mdash;</div>
+        <div class="labtopo-t-status" data-status>&mdash;</div>
+      </div>
+      <div class="labtopo-hint">&#10227; drag to orbit &middot; scroll to zoom</div>
+      <div class="labtopo-legend">
+        <div class="labtopo-legend-item"><span class="labtopo-sw" style="background:#22d3ee; box-shadow:0 0 6px #22d3ee;"></span>spine</div>
+        <div class="labtopo-legend-item"><span class="labtopo-sw" style="background:#2dd4bf; box-shadow:0 0 6px #2dd4bf;"></span>leaf</div>
+        <div class="labtopo-legend-item"><span class="labtopo-sw" style="background:#8b9bb0;"></span>host</div>
+        <div class="labtopo-legend-item"><span class="labtopo-sw" style="background:#f0b429; box-shadow:0 0 6px #f0b429;"></span>planned</div>
+      </div>
+    </div>
+
+    <div class="labtopo-footer">
+      <p>Last generated: <code id="labtopo-generated">&ndash;</code></p>
+      <p>Regenerate with <code>scripts/topology_to_json.py</code></p>
+    </div>
+  </div>
+
+  <p class="text-sm text-neutral-500 dark:text-neutral-400 mt-4">
+    This is the real Containerlab topology for my EVPN&#8209;VXLAN fabric on Nokia SR&nbsp;Linux &mdash; not a stock diagram.
+    Drag to orbit, scroll to zoom, hover a device for its role and status. Amber, dashed links mark things I've planned
+    but haven't wired up yet.
+  </p>
+</div>
+
+<style>
+  .labtopo-card {
+    background: linear-gradient(180deg, #0d131d 0%, #121a26 100%);
+    border: 1px solid #1d2733;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px -20px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.02) inset;
+  }
+  .labtopo-titlebar {
+    display:flex; align-items:center; justify-content:space-between;
+    padding: 12px 18px; border-bottom: 1px solid #1d2733;
+    background: rgba(255,255,255,0.015);
+  }
+  .labtopo-tb-left { display:flex; align-items:center; gap:14px; }
+  .labtopo-dots { display:flex; gap:6px; }
+  .labtopo-dots span { width:10px; height:10px; border-radius:50%; display:inline-block; }
+  .labtopo-dots span:nth-child(1) { background:#ff5f57; }
+  .labtopo-dots span:nth-child(2) { background:#febc2e; }
+  .labtopo-dots span:nth-child(3) { background:#28c840; }
+  .labtopo-tb-title {
+    font-family:'JetBrains Mono', ui-monospace, monospace; font-size:0.8rem; color:#8b9bb0;
+  }
+  .labtopo-tb-title b { color:#e6edf5; font-weight:600; }
+  .labtopo-tb-status { display:flex; align-items:center; gap:6px; font-size:0.78rem; color:#34d399; font-family:'JetBrains Mono', ui-monospace, monospace; }
+  .labtopo-pip { width:7px; height:7px; border-radius:50%; background:#34d399; box-shadow:0 0 6px #34d399; display:inline-block; }
+  .labtopo-tb-right { font-family:'JetBrains Mono', ui-monospace, monospace; font-size:0.8rem; color:#8b9bb0; }
+  .labtopo-tb-right b { color:#22d3ee; }
+
+  .labtopo-scene {
+    position:relative; height: 460px; width:100%;
+    background:
+      radial-gradient(ellipse at 50% 20%, rgba(34,211,238,0.08), transparent 60%),
+      #070b12;
+  }
+  .labtopo-scene canvas { display:block; width:100%; height:100%; }
+
+  .labtopo-hint {
+    position:absolute; left:18px; bottom:14px;
+    font-family:'JetBrains Mono', ui-monospace, monospace; font-size:0.72rem; color:#8b9bb0;
+    background: rgba(7,11,18,0.5); padding:6px 10px; border-radius:8px; border:1px solid #1d2733;
+  }
+  .labtopo-legend {
+    position:absolute; right:18px; bottom:14px; display:flex; gap:14px;
+    background: rgba(7,11,18,0.5); padding:8px 14px; border-radius:8px; border:1px solid #1d2733;
+    font-family:'JetBrains Mono', ui-monospace, monospace; font-size:0.72rem; color:#8b9bb0;
+  }
+  .labtopo-legend-item { display:flex; align-items:center; gap:6px; }
+  .labtopo-sw { width:9px; height:9px; border-radius:50%; }
+
+  .labtopo-tooltip {
+    position:absolute; pointer-events:none; z-index:30;
+    background: rgba(13,19,29,0.96); border:1px solid #1d2733;
+    border-radius:10px; padding:10px 14px; min-width:190px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    opacity:0; transform: translateY(4px); transition: opacity .12s ease, transform .12s ease;
+  }
+  .labtopo-tooltip.show { opacity:1; transform: translateY(0); }
+  .labtopo-t-name { font-family:'JetBrains Mono', ui-monospace, monospace; font-weight:600; font-size:0.85rem; color:#e6edf5; display:flex; align-items:center; gap:7px; }
+  .labtopo-dot { width:8px; height:8px; border-radius:50%; display:inline-block; }
+  .labtopo-t-role { font-size:0.72rem; color:#8b9bb0; margin-top:3px; }
+  .labtopo-t-meta { font-family:'JetBrains Mono', ui-monospace, monospace; font-size:0.68rem; color:#22d3ee; margin-top:6px; }
+  .labtopo-t-status { font-family:'JetBrains Mono', ui-monospace, monospace; font-size:0.68rem; margin-top:2px; text-transform:uppercase; letter-spacing:0.04em; }
+
+  .labtopo-footer {
+    padding: 14px 18px; border-top:1px solid #1d2733;
+    display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;
+  }
+  .labtopo-footer p { margin:0; color:#8b9bb0; font-size:0.82rem; }
+  .labtopo-footer code {
+    font-family:'JetBrains Mono', ui-monospace, monospace; background: rgba(255,255,255,0.05);
+    padding:2px 7px; border-radius:5px; color:#22d3ee; font-size:0.76rem;
+  }
+</style>
+
+<script src="/js/vendor/three.min.js"></script>
+<script src="/js/lab-topology.js"></script>
+{{ end }}

@@ -1,0 +1,59 @@
+# Sample topology — shaped like a typical 2-spine / 4-leaf EVPN-VXLAN fabric
+# on Nokia SR Linux. This is here so `topology_to_json.py` has something to
+# run against out of the box; swap in your real .clab.yml and re-run.
+name: evpn-vxlan-fabric
+
+topology:
+  nodes:
+    spine01:
+      kind: nokia_srlinux
+      labels:
+        role: "AS 65000 eBGP underlay"
+    spine02:
+      kind: nokia_srlinux
+      labels:
+        role: "AS 65000 eBGP underlay"
+
+    leaf01:
+      kind: nokia_srlinux
+      labels:
+        role: "VTEP, VNI 10010"
+    leaf02:
+      kind: nokia_srlinux
+      labels:
+        role: "VTEP, VNI 10020"
+    leaf03:
+      kind: nokia_srlinux
+      labels:
+        role: "VTEP, VNI 10020"
+    leaf04:
+      kind: nokia_srlinux
+      labels:
+        role: "VTEP, VNI 10030"
+
+    host01:
+      kind: linux
+      labels:
+        role: "attached to leaf02"
+    host02:
+      kind: linux
+      labels:
+        role: "attached to leaf03"
+
+    mcp-agent:
+      kind: linux
+      labels:
+        role: "Claude/MCP over SR Linux JSON-RPC (planned)"
+
+  links:
+    - endpoints: ["spine01:e1-1", "leaf01:e1-1"]
+    - endpoints: ["spine01:e1-2", "leaf02:e1-1"]
+    - endpoints: ["spine01:e1-3", "leaf03:e1-1"]
+    - endpoints: ["spine01:e1-4", "leaf04:e1-1"]
+    - endpoints: ["spine02:e1-1", "leaf01:e1-2"]
+    - endpoints: ["spine02:e1-2", "leaf02:e1-2"]
+    - endpoints: ["spine02:e1-3", "leaf03:e1-2"]
+    - endpoints: ["spine02:e1-4", "leaf04:e1-2"]
+    - endpoints: ["leaf02:e1-5", "host01:eth1"]
+    - endpoints: ["leaf03:e1-5", "host02:eth1"]
+    - endpoints: ["leaf04:e1-6", "mcp-agent:eth1"]
