@@ -41,4 +41,4 @@ Before adopting anything marketed as a network digital twin, the question that c
 
 Sources:
 - [Batfish Documentation](https://batfish.readthedocs.io/)
-- [Intentionet: Network Verification and Digital Twins](https://www.intentionet.com/)
+- [Intentionet: Network Verification and Digital Twins](https://batfish.org/)
