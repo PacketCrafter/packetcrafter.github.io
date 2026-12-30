@@ -3,12 +3,15 @@
   full /lab/ page) and layouts/shortcodes/lab-topology.html (so it can be
   dropped into content/_index.md or any other page with {{< lab-topology >}}).
 
-  Context: pass a dict, e.g. (dict "ShowCTA" true)
+  Context: pass a dict, e.g. (dict "ShowCTA" true "Compact" true)
     ShowCTA (bool) - if true, shows a "View the full lab →" link under the
                      card pointing at /lab/. Leave off (or false) on the
                      /lab/ page itself, since it'd just link to itself.
+    Compact (bool) - if true, renders a visually lighter version (shorter
+                      3D scene, tighter padding/type) sized to sit next to
+                      the homepage intro text instead of standing alone.
 */}}
-<div class="labtopo-wrap max-w-4xl mx-auto">
+<div class="labtopo-wrap{{ if .Compact }} labtopo-compact{{ else }} max-w-4xl mx-auto{{ end }}">
   <div class="labtopo-card">
     <div class="labtopo-titlebar">
       <div class="labtopo-tb-left">
@@ -132,6 +135,24 @@
     font-weight:600; text-decoration:none;
   }
   .labtopo-cta:hover { text-decoration:underline; }
+
+  /* Compact variant: used on the homepage hero so the card doesn't dwarf
+     the intro text next to it. Only affects wherever Compact=true is
+     passed — the standalone /lab/ page keeps the full-size card. */
+  .labtopo-compact { margin-top: 0; margin-bottom: 0; }
+  .labtopo-compact .labtopo-scene { height: 300px; }
+  .labtopo-compact .labtopo-titlebar { padding: 10px 14px; }
+  .labtopo-compact .labtopo-tb-left { gap: 10px; }
+  .labtopo-compact .labtopo-tb-title { font-size: 0.72rem; }
+  .labtopo-compact .labtopo-tb-status,
+  .labtopo-compact .labtopo-tb-right { font-size: 0.7rem; }
+  .labtopo-compact .labtopo-hint { font-size: 0.64rem; padding: 4px 8px; left: 12px; bottom: 10px; }
+  .labtopo-compact .labtopo-legend { font-size: 0.64rem; padding: 6px 10px; gap: 10px; right: 12px; bottom: 10px; }
+  .labtopo-compact .labtopo-footer { padding: 10px 14px; }
+  .labtopo-compact .labtopo-footer p { font-size: 0.76rem; }
+  @media (max-width: 480px) {
+    .labtopo-compact .labtopo-legend { display: none; }
+  }
 </style>
 
 <script src="/js/vendor/three.min.js"></script>
