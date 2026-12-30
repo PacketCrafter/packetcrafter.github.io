@@ -1,0 +1,6 @@
+{{/*
+  Usage in any content file: {{< lab-topology >}}
+  Drops the live 3D fabric topology card in-place, with a "View the full
+  lab →" link to /lab/. Used on the homepage (content/_index.md).
+*/}}
+{{ partial "lab-topology-card.html" (dict "ShowCTA" true) }}
